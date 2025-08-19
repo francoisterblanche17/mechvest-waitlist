@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MechVest</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1e2836;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background-color: #111827;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    header img {
+      width: 400px;
+      height: 190px;
+      margin-bottom: 20px;
+    }
+    .slogan {
+      font-size: 1em;
+      color: #d3d3d3;
+      font-style: italic;
+    }
+    .content {
+      padding: 50px 20px;
+      background-color: #1e2836;
+    }
+    .launch-button {
+      display: inline-block;
+      background-color: #31c1dd;
+      color: #111827;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.5em;
+      margin: 20px 0;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .highlight-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 40px;
+  justify-items: center;
+  align-items: center;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.highlight-item img {
+  width: 200px;
+  height: auto;
+}
+
+.highlight-button {
+  background-color: #31c1dd;
+  color: #111827;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-size: 1em;
+
+    }
+    .explore-button {
+      display: inline-block;
+      background-color: #31c1dd;
+      color: #111827;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.2em;
+      margin: 20px 0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .coming-soon {
+      font-size: 0.8em;
+      color: white;
+      margin-top: 5px;
+    }
+    .section {
+      margin: 40px 0;
+      padding: 20px;
+    }
+    .waitlist {
+      background-color: #2a3447;
+    }
+    .building {
+      background-color: #25303f;
+    }
+    .section h2 {
+      font-size: 2em;
+      color: #31c1dd;
+    }
+    .form-container {
+      margin: 20px 0;
+    }
+    .form-container input {
+      padding: 10px;
+      margin: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: none;
+      width: 200px;
+    }
+    .form-container button {
+      background-color: #31c1dd;
+      color: #111827;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .form-message {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #31c1dd;
+    }
+    .g-recaptcha {
+      margin: 20px auto;
+      display: inline-block;
+    }
+    ul {
+      list-style-type: disc;
+      text-align: left;
+      display: inline-block;
+    }
+    ul li {
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    footer {
+      background-color: #111827;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #31c1dd;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header data-aos="fade-down">
+    <img src="MechVestLogo.png" alt="MechVest Logo" />
+    <div class="slogan">An engineering approach to investing</div>
+  </header>
+
+  <div class="content">
+    <div class="launch-button" data-aos="zoom-in">🚀 LAUNCHING SOON</div>
+    <h2 data-aos="fade-up">MechVest: Your Blueprint for Smarter Trading</h2>
+    <p data-aos="fade-up">Discover a trading academy, prop firm reviews, and a practical trader’s blueprint...</p>
+
+    <div class="highlight-container">
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Journey.png" alt="Successful Trading Journey" />
+        <span class="highlight-button">Successful Trading Journey</span>
+      </div>
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Bible.png" alt="Bible-based Principles" />
+        <span class="highlight-button">Bible-based Principles</span>
+      </div>
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Character.png" alt="Character & Style Assessments" />
+        <span class="highlight-button">Character & Style Assessments</span>
+      </div>
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Rulebook.png" alt="Prop Firm Rulebook" />
+        <span class="highlight-button">Prop Firm Rulebook</span>
+      </div>
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Reviews.png" alt="Reviews & Discounts" />
+        <span class="highlight-button">Reviews & Discounts</span>
+      </div>
+      <div class="highlight-item" data-aos="fade-up">
+        <img src="Tools.png" alt="Tools & Template" />
+        <span class="highlight-button">Tools & Template</span>
+      </div>
+    </div>
+
+    <p data-aos="fade-up">Backed by an extended network with over 20 million followers worldwide...</p>
+    <a href="#" class="explore-button" data-aos="fade-up">Explore Hyro Deals</a>
+    <div class="coming-soon" data-aos="fade-up">Coming Soon!</div>
+
+    <div class="section waitlist" data-aos="fade-up">
+      <h2>Join the MechVest Waitlist</h2>
+      <p>Sign up now and receive a free PDF: “MechVest Trading Tips”</p>
+      <div class="form-container">
+        <form id="waitlist-form">
+          <input type="text" name="name" placeholder="Name & Surname" required />
+          <input type="email" name="email" placeholder="Enter your email" required />
+          <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
+          <button type="submit">Join now</button>
+          <div class="form-message" id="form-message"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="section building" data-aos="fade-up">
+      <h2>What We’re Building</h2>
+      <ul>
+        <li>Structured Trading Journey (mindset, risk, routine)</li>
+        <li>Character Assessment & “Pick Your Style” quiz</li>
+        <li>Safe Start Plan (demo → micro → funded)</li>
+        <li>Prop Firm Rule Explanations (daily loss, max drawdown, scaling)</li>
+        <li>Independent Reviews & Discounts</li>
+        <li>Upcoming Book: “An Engineering Approach to Investing”</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer data-aos="fade-up">
+    <p>© 2025 MechVest. All rights reserved. <a href="http://www.mechvest.co.za/privacypolicy">Privacy Policy</a>.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+AOS.init();
+
+    document.getElementById('waitlist-form').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const form = event.target;
+      const messageDiv = document.getElementById('form-message');
+      const recaptchaResponse = grecaptcha.getResponse();
+
+       if (!recaptchaResponse) {
+        messageDiv.textContent = 'Please complete the reCAPTCHA.';
+        messageDiv.style.color = '#ff5555';
+        return;
+      }
+
+      const formData = new FormData(form);
+      formData.append('g-recaptcha-response', recaptchaResponse);
+
+      try {
+        const response = await fetch('/api/waitlist', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          messageDiv.textContent = 'Thank you for joining! Check your email for the Trading Tips PDF.';
+          messageDiv.style.color = '#31c1dd';
+          form.reset();
+          grecaptcha.reset();
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (error) {
+        messageDiv.textContent = 'An error occurred. Please try again later.';
+        messageDiv.style.color = '#ff5555';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
