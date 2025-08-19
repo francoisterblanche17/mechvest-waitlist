@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MechVest</title>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <style>
     body {
       margin: 0;
@@ -207,7 +206,6 @@
         <form id="waitlist-form">
           <input type="text" name="name" placeholder="Name & Surname" required />
           <input type="email" name="email" placeholder="Enter your email" required />
-          <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
           <button type="submit">Join now</button>
           <div class="form-message" id="form-message"></div>
         </form>
@@ -233,44 +231,35 @@
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-AOS.init();
+  AOS.init();
 
-    document.getElementById('waitlist-form').addEventListener('submit', async function (event) {
-      event.preventDefault();
-      const form = event.target;
-      const messageDiv = document.getElementById('form-message');
-      const recaptchaResponse = grecaptcha.getResponse();
+  document.getElementById('waitlist-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const messageDiv = document.getElementById('form-message');
 
-       if (!recaptchaResponse) {
-        messageDiv.textContent = 'Please complete the reCAPTCHA.';
-        messageDiv.style.color = '#ff5555';
-        return;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        messageDiv.textContent = 'Thank you for joining! Check your email for the Trading Tips PDF.';
+        messageDiv.style.color = '#31c1dd';
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Submission failed');
       }
-
-      const formData = new FormData(form);
-      formData.append('g-recaptcha-response', recaptchaResponse);
-
-      try {
-        const response = await fetch('/api/waitlist', {
-          method: 'POST',
-          body: formData
-        });
-
-        const data = await response.json();
-        if (data.success) {
-          messageDiv.textContent = 'Thank you for joining! Check your email for the Trading Tips PDF.';
-          messageDiv.style.color = '#31c1dd';
-          form.reset();
-          grecaptcha.reset();
-        } else {
-          throw new Error(data.message || 'Submission failed');
-        }
-      } catch (error) {
-        messageDiv.textContent = 'An error occurred. Please try again later.';
-        messageDiv.style.color = '#ff5555';
-      }
-    });
-  </script>
+    } catch (error) {
+      messageDiv.textContent = 'An error occurred. Please try again later.';
+      messageDiv.style.color = '#ff5555';
+    }
+  });
+</script>
 </body>
 </html>
 
