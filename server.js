@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ✅ Waitlist form submission — only use multer here
+// Handle waitlist form submission
 app.post('/api/waitlist', upload.none(), async (req, res) => {
   console.log('Headers:', req.headers['content-type']);
   console.log('Incoming form data:', req.body);
@@ -32,10 +32,15 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
 
   try {
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.mechvest.co.za',
+      port: 587,
+      secure: false, // TLS
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
+        user: process.env.EMAIL_USER, // news@mechvest.co.za
+        pass: process.env.EMAIL_PASS  // King_Dom_123
+      },
+      tls: {
+        rejectUnauthorized: false // helps with self-signed certs
       }
     });
 
