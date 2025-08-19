@@ -15,26 +15,22 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Handle waitlist form submission
+// ✅ Waitlist form submission — only use multer here
 app.post('/api/waitlist', upload.none(), async (req, res) => {
   console.log('Headers:', req.headers['content-type']);
   console.log('Incoming form data:', req.body);
 
-  // Defensive fallback in case req.body is undefined
   if (!req.body || typeof req.body !== 'object') {
-    console.warn('req.body is undefined or not an object');
     return res.status(400).json({ success: false, message: 'Invalid form submission' });
   }
 
   const { name, email } = req.body;
 
   if (!name || !email) {
-    console.warn('Missing name or email');
     return res.status(400).json({ success: false, message: 'Missing name or email' });
   }
 
   try {
-    console.log('Creating transporter...');
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
@@ -43,7 +39,6 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
       }
     });
 
-    console.log('Sending email to MechVest...');
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: 'news@mechvest.co.za',
@@ -52,7 +47,6 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
       text: `Name: ${name}\nEmail: ${email}`
     });
 
-    console.log('Sending PDF to user...');
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: email,
@@ -67,10 +61,9 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
       ]
     });
 
-    console.log('✅ Emails sent successfully.');
     res.json({ success: true });
   } catch (error) {
-    console.error('❌ Email error:', error);
+    console.error('Email error:', error);
     res.status(500).json({ success: false, message: 'Email failed' });
   }
 });
