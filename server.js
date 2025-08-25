@@ -2,17 +2,20 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const path = require('path');
 const multer = require('multer');
-const cors = require('cors'); // Add this
+const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
-app.use(cors()); // Add this to allow cross-origin requests
+app.use(cors({
+  origin: 'http://www.mechvest.co.za', // Change this for production (e.g., your static host)
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type']
+}));
 const upload = multer();
 
-// Middleware to parse form data
 app.use(express.static('public'));
-app.use(express.urlencoded({ extended: true })); // For form submissions
-app.use(express.json()); // For JSON submissions (if AJAX is used later)
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -50,10 +53,8 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
       tls: { rejectUnauthorized: false }
     });
 
-    // Verify SMTP connection
     await transporter.verify();
 
-    // Email to MechVest
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: 'news@mechvest.co.za',
@@ -62,7 +63,6 @@ app.post('/api/waitlist', upload.none(), async (req, res) => {
       text: `Name: ${name}\nEmail: ${email}`
     });
 
-    // Email to user with PDF
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: email,
