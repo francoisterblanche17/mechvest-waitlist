@@ -2,9 +2,11 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const path = require('path');
 const multer = require('multer');
+const cors = require('cors'); // Add this
 require('dotenv').config();
 
 const app = express();
+app.use(cors()); // Add this to allow cross-origin requests
 const upload = multer();
 
 // Middleware to parse form data
